@@ -1,5 +1,5 @@
 {
-  "name": "dogrecord-scaffold",
+  "name": "dogrecord",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,16 +10,31 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fullcalendar/core": "^6.1.22",
+    "@fullcalendar/daygrid": "^6.1.22",
+    "@fullcalendar/interaction": "^6.1.22",
+    "@fullcalendar/react": "^6.1.22",
+    "@fullcalendar/timegrid": "^6.1.22",
+    "@tailwindcss/vite": "^4.3.5",
+    "chart.js": "^4.6.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-chartjs-2": "^6.0.2",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
-    "oxlint": "^1.98.0",
+    "@vitejs/plugin-react": "^5.1.4",
+    "oxlint": "^1.99.0",
     "typescript": "~7.1.2",
-    "vite": "^8.4.5"
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "1.1.0"
+  },
+  "overrides": {
+    "workbox-build": "7.3.0",
+    "workbox-window": "7.3.0",
+    "serialize-javascript": "7.1.6"
   }
 }
