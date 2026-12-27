@@ -80,8 +80,8 @@ export function occurrences(event: CalendarEvent, from: string, to: string): str
 }
 
 export function readImage(file: File): Promise<string> {
-  if (!file.type.startsWith('image/')) {
-    return Promise.reject(new Error('画像ファイルを選択してください。'))
+  if (!['image/avif', 'image/gif', 'image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+    return Promise.reject(new Error('PNG、JPEG、GIF、WebP、AVIF形式の画像を選択してください。'))
   }
   if (file.size > 5 * 1024 * 1024) {
     return Promise.reject(new Error('写真は5MB以下のファイルを選択してください。'))

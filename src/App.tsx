@@ -84,6 +84,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
+function isSafeImage(value: string): boolean {
+  return /^data:image\/(?:avif|gif|jpeg|png|webp);base64,[a-z0-9+/]+={0,2}$/i.test(value)
+}
+
 function isValidBackup(value: unknown): value is AppData {
   if (!isRecord(value) || !Array.isArray(value.weights) || !Array.isArray(value.events) || !Array.isArray(value.diaries)) return false
   const profile = value.profile
@@ -94,7 +98,8 @@ function isValidBackup(value: unknown): value is AppData {
       typeof profile.breed !== 'string' ||
       typeof profile.birthday !== 'string' ||
       !['male', 'female', 'unknown'].includes(String(profile.gender)) ||
-      typeof profile.photo !== 'string')
+      typeof profile.photo !== 'string' ||
+      (profile.photo !== '' && !isSafeImage(profile.photo)))
   ) return false
   const validWeights = value.weights.every(
     (item) =>
@@ -127,7 +132,8 @@ function isValidBackup(value: unknown): value is AppData {
       typeof item.title === 'string' &&
       typeof item.mood === 'string' &&
       typeof item.note === 'string' &&
-      typeof item.photo === 'string',
+      typeof item.photo === 'string' &&
+      (item.photo === '' || isSafeImage(item.photo)),
   )
   return validWeights && validEvents && validDiaries
 }
@@ -161,7 +167,7 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
 }
 
 function Photo({ src, className = '' }: { src: string; className?: string }) {
-  return src ? (
+  return src && isSafeImage(src) ? (
     <img className={`photo ${className}`} src={src} alt="愛犬の写真" />
   ) : (
     <div className={`photo-placeholder ${className}`} aria-label="写真はまだありません">🐕</div>
@@ -730,7 +736,7 @@ function DiaryPage({ data, setData }: { data: AppData; setData: React.Dispatch<R
           <label>タイトル<input type="text" maxLength={80} required placeholder="例：公園でいっぱい走ったよ" value={draft.title} onChange={(event) => setDraft({ ...draft, title: event.target.value })} /></label>
           <label>今日の健康状態<select value={draft.mood} onChange={(event) => setDraft({ ...draft, mood: event.target.value })}><option>元気</option><option>食欲あり</option><option>少し疲れ気味</option><option>通院・療養中</option><option>気になることあり</option></select></label>
           <label>今日のこと<textarea rows={4} placeholder="体調、食事、散歩の様子など" value={draft.note} onChange={(event) => setDraft({ ...draft, note: event.target.value })} /></label>
-          <label className="upload-label">写真 <span className="unit-hint">(任意・5MB以下)</span><input type="file" accept="image/*" onChange={(event) => void uploadPhoto(event.target.files?.[0])} />{draft.photo && <img className="upload-preview" src={draft.photo} alt="日記に添付する写真" />}</label>
+          <label className="upload-label">写真 <span className="unit-hint">(任意・5MB以下)</span><input type="file" accept="image/avif,image/gif,image/jpeg,image/png,image/webp" onChange={(event) => void uploadPhoto(event.target.files?.[0])} />{draft.photo && isSafeImage(draft.photo) && <img className="upload-preview" src={draft.photo} alt="日記に添付する写真" />}</label>
           {formError && <p className="form-error" role="alert">{formError}</p>}
           <div className="form-actions"><button className="button button-primary" type="submit">日記を保存 <span>→</span></button><button className="button button-quiet" type="button" onClick={() => setDraft(null)}>キャンセル</button></div>
         </form>
@@ -791,7 +797,7 @@ function SettingsPage({
         <Card className="settings-profile-card">
           <div className="card-heading"><div><p className="eyebrow">DOG PROFILE</p><h2>愛犬のプロフィール</h2></div><span className="settings-card-icon">♡</span></div>
           <form className="form-stack" onSubmit={submit}>
-            <div className="profile-upload-row"><Photo src={form.photo} className="profile-photo settings-photo" /><label className="button button-outline photo-select">写真を選ぶ<input type="file" accept="image/*" onChange={(event) => void updatePhoto(event.target.files?.[0])} /></label><span className="field-hint">写真は5MB以下</span></div>
+            <div className="profile-upload-row"><Photo src={form.photo} className="profile-photo settings-photo" /><label className="button button-outline photo-select">写真を選ぶ<input type="file" accept="image/avif,image/gif,image/jpeg,image/png,image/webp" onChange={(event) => void updatePhoto(event.target.files?.[0])} /></label><span className="field-hint">写真は5MB以下</span></div>
             {photoError && <p className="form-error" role="alert">{photoError}</p>}
             <div className="form-row"><label>名前<input type="text" maxLength={40} placeholder="例：むぎ" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label><label>犬種<input type="text" maxLength={60} placeholder="例：柴犬" value={form.breed} onChange={(event) => setForm({ ...form, breed: event.target.value })} /></label></div>
             <div className="form-row"><label>お誕生日<input type="date" max={localDate()} required value={form.birthday} onChange={(event) => setForm({ ...form, birthday: event.target.value })} /></label><label>性別<select value={form.gender} onChange={(event) => setForm({ ...form, gender: event.target.value as Profile['gender'] })}><option value="unknown">未設定</option><option value="male">男の子</option><option value="female">女の子</option></select></label></div>
