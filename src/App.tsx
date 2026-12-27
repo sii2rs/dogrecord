@@ -160,9 +160,9 @@ function Modal({ title, onClose, children }: { title: string; onClose: () => voi
   )
 }
 
-function Photo({ src, name, className = '' }: { src: string; name: string; className?: string }) {
+function Photo({ src, className = '' }: { src: string; className?: string }) {
   return src ? (
-    <img className={`photo ${className}`} src={src} alt={`${name}の写真`} />
+    <img className={`photo ${className}`} src={src} alt="愛犬の写真" />
   ) : (
     <div className={`photo-placeholder ${className}`} aria-label="写真はまだありません">🐕</div>
   )
@@ -272,7 +272,7 @@ function App() {
           {error && <span className="save-state error-text" role="status">{error}</span>}
           {!error && <span className="save-state"><span className="status-dot" /> 自動保存中</span>}
           <button className="avatar-button" type="button" onClick={() => setPage('settings')} aria-label="設定を開く">
-            <Photo src={data.profile?.photo ?? ''} name={data.profile?.name || '愛犬'} />
+            <Photo src={data.profile?.photo ?? ''} />
           </button>
         </div>
       </header>
@@ -394,7 +394,7 @@ function HomePage({ data, go }: { data: AppData; go: (page: Page) => void }) {
           <Card className="profile-card">
             <div className="card-heading"><div><p className="eyebrow">MY BEST FRIEND</p><h2>プロフィール</h2></div><button className="icon-button" type="button" onClick={() => go('settings')} aria-label="プロフィールを編集">↗</button></div>
             <div className="profile-summary">
-              <Photo src={profile?.photo ?? ''} name={profile?.name || '愛犬'} className="profile-photo" />
+              <Photo src={profile?.photo ?? ''} className="profile-photo" />
               <div><h3>{profile?.name || '愛犬を登録しましょう'}</h3><p>{profile?.breed || '犬種未登録'}</p></div>
             </div>
             <div className="profile-meta">
@@ -791,7 +791,7 @@ function SettingsPage({
         <Card className="settings-profile-card">
           <div className="card-heading"><div><p className="eyebrow">DOG PROFILE</p><h2>愛犬のプロフィール</h2></div><span className="settings-card-icon">♡</span></div>
           <form className="form-stack" onSubmit={submit}>
-            <div className="profile-upload-row"><Photo src={form.photo} name={form.name || '愛犬'} className="profile-photo settings-photo" /><label className="button button-outline photo-select">写真を選ぶ<input type="file" accept="image/*" onChange={(event) => void updatePhoto(event.target.files?.[0])} /></label><span className="field-hint">写真は5MB以下</span></div>
+            <div className="profile-upload-row"><Photo src={form.photo} className="profile-photo settings-photo" /><label className="button button-outline photo-select">写真を選ぶ<input type="file" accept="image/*" onChange={(event) => void updatePhoto(event.target.files?.[0])} /></label><span className="field-hint">写真は5MB以下</span></div>
             {photoError && <p className="form-error" role="alert">{photoError}</p>}
             <div className="form-row"><label>名前<input type="text" maxLength={40} placeholder="例：むぎ" required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label><label>犬種<input type="text" maxLength={60} placeholder="例：柴犬" value={form.breed} onChange={(event) => setForm({ ...form, breed: event.target.value })} /></label></div>
             <div className="form-row"><label>お誕生日<input type="date" max={localDate()} required value={form.birthday} onChange={(event) => setForm({ ...form, birthday: event.target.value })} /></label><label>性別<select value={form.gender} onChange={(event) => setForm({ ...form, gender: event.target.value as Profile['gender'] })}><option value="unknown">未設定</option><option value="male">男の子</option><option value="female">女の子</option></select></label></div>
