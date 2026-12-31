@@ -1,0 +1,16 @@
+.sharing-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:#f8f9f4}
+.sharing-gate-card{width:min(500px,100%);padding:32px}
+.sharing-gate h1{font-size:22px;color:#405042;margin:10px 0 20px}
+.sharing-gate form>label,.sharing-settings form>label,.invite-link label{display:block;color:#6f806d;font-size:12px;font-weight:600;margin:14px 0}
+.sharing-gate input,.sharing-settings input,.invite-link input{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid #e3eae0;border-radius:8px;background:#fff;color:#4c5d4a;min-height:42px}
+.sharing-notice{padding:12px;border-radius:8px;background:#f0f6ed;color:#6c896d;font-size:12px;line-height:1.7}
+.sharing-account{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #f0f2ed;margin-top:18px;padding-top:12px;color:#95a290;font-size:11px}
+.sharing-settings form{max-width:520px}
+.sharing-settings .invite-link{display:flex;align-items:end;gap:10px;max-width:700px}
+.sharing-settings .invite-link label{flex:1;min-width:0}
+.sharing-settings .invite-link input{font-size:11px}
+.sharing-settings .text-button{padding:0}
+.sharing-members{margin-top:24px}
+.sharing-members h3{font-size:13px;color:#6f806d;margin:0 0 8px}
+.sharing-member{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #f0f2ed;padding:10px 0;color:#899789;font-size:11px}
+@media(max-width:560px){.sharing-gate{padding:14px}.sharing-gate-card{padding:25px 20px}.sharing-settings .invite-link{align-items:stretch;flex-direction:column}.sharing-settings .invite-link button{align-self:flex-start}}

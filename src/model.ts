@@ -6,7 +6,22 @@ const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(value => {
   return check.getFullYear() === y && check.getMonth() === m - 1 && check.getDate() === d
 }, '日付が正しくありません')
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/)
-const photo = z.string().refine(value => !value || /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value), '画像の形式が正しくありません')
+function isPrivateStorageUrl(value: string): boolean {
+  try {
+    const url = new URL(value)
+    const base = new URL(import.meta.env.VITE_SUPABASE_URL)
+    return url.origin === base.origin &&
+      url.pathname.startsWith('/storage/v1/object/sign/dog-photos/') &&
+      url.searchParams.has('token')
+  } catch {
+    return false
+  }
+}
+const photo = z.string().refine(value => !value ||
+  /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(value) ||
+  /^storage:\/\/[0-9a-f-]{36}\/[0-9a-f-]{36}\.(jpg|png|webp|gif)$/.test(value) ||
+  isPrivateStorageUrl(value),
+'画像の形式が正しくありません')
 const id = z.string().min(1)
 
 export const profileSchema = z.object({
